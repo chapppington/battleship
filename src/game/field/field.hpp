@@ -5,7 +5,7 @@
 #include <vector>
 
 class Field {
-    ECellType m_cells[10][10];
+    ECellType m_cells[FIELD_SIZE][FIELD_SIZE];
     std::vector<Ship> m_ships;
 
 private:

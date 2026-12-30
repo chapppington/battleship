@@ -1,5 +1,7 @@
 #pragma once
 
+inline const int FIELD_SIZE = 10;
+
 struct Coord {
     int x;
     int y;
@@ -10,5 +12,5 @@ inline bool operator==(const Coord& a, const Coord& b){
 }
 
 inline bool is_valid_coord(Coord coord){
-    return coord.x >= 0 && coord.x < 10 && coord.y >= 0 && coord.y < 10;
+    return coord.x >= 0 && coord.x < FIELD_SIZE && coord.y >= 0 && coord.y < FIELD_SIZE;
 }
