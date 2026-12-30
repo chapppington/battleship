@@ -11,7 +11,7 @@ void Field::empty_field() {
 }
 
 ECellType Field::get_cell(Coord coord) const {
-    if (!is_valid_coord(coord)) {
+    if (!is_coord_inside_field(coord)) {
         return ECellType::INVALID;
     }
 
