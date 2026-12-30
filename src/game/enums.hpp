@@ -5,5 +5,5 @@ enum ECellType {
     SHIP,
     MISS,
     HIT,
+    INVALID,
 };
-
