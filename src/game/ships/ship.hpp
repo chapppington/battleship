@@ -4,10 +4,11 @@
 #include "../coord.hpp"
 
 class Ship {
+private:
     std::vector<Coord> m_coords; // coords of this ship
     std::vector<Coord> m_hits; // coords of hits on this ship
 
-private:
+
     bool coord_belongs_to_this_ship(Coord coord) const;
     bool this_ship_coord_already_hit(Coord coord) const;
 
