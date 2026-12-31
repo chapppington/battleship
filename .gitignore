@@ -1,6 +1,3 @@
 bin/
-include/asio.hpp
-include/asio/
-include/catch_amalgamated.hpp
-include/catch_amalgamated.cpp
-
+build/
+CMakeUserPresets.json

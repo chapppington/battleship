@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.20)
+project(battleship LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+
+find_package(asio REQUIRED)
+find_package(Catch2 REQUIRED)
+
+add_library(game
+    src/game/field/field.cpp
+    src/game/ships/ship.cpp
+)
+target_include_directories(game PUBLIC src)
+
+add_executable(server
+    src/main.cpp
+    src/server/server.cpp
+)
+target_include_directories(server PRIVATE src)
+target_link_libraries(server PRIVATE asio::asio)
+target_compile_definitions(server PRIVATE ASIO_STANDALONE)
+
+enable_testing()
+
+add_executable(tests
+    tests/field_test.cpp
+    tests/ship_test.cpp
+)
+target_link_libraries(tests PRIVATE game Catch2::Catch2WithMain)
+
+include(Catch)
+catch_discover_tests(tests)

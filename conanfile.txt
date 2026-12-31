@@ -1,0 +1,7 @@
+[requires]
+asio/1.38.2
+catch2/3.16.1
+
+[generators]
+CMakeDeps
+CMakeToolchain
