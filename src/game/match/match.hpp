@@ -24,4 +24,6 @@ public:
     const Player& get_player(int player) const;
 
     int get_current_player_turn() const { return m_current_player_turn; }
+
+    EHitResult shoot(int player, Coord coord);
 };

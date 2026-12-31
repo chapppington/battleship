@@ -57,3 +57,25 @@ void Match::set_ready(int player) {
         m_state = EMatchState::RUNNING;
     }
 }
+
+EHitResult Match::shoot(int player, Coord coord) {
+    if (m_state != EMatchState::RUNNING) {
+        throw std::runtime_error("Match is not in running state");
+    }
+
+    if (player != m_current_player_turn) {
+        throw std::runtime_error("Not this player's turn");
+    }
+
+    int opponent = player == 1 ? 2 : 1;
+
+    EHitResult result = get_player(opponent).shoot(coord);
+
+    if (get_player(opponent).get_field().all_ships_sunk()) {
+        m_state = EMatchState::FINISHED;
+        return result;
+    }
+
+    m_current_player_turn = opponent;
+    return result;
+}

@@ -29,6 +29,10 @@ void Player::set_ready() {
     m_is_ready = true;
 }
 
+EHitResult Player::shoot(Coord coord) {
+    return m_field.shoot(coord);
+}
+
 bool Player::has_all_ships_placed() const {
 
     // make a vector of sizes of all ships placed
