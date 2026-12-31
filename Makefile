@@ -11,8 +11,8 @@ run-server:
 
 test:
 	mkdir -p bin
-	g++ -std=c++17 -I src -I third_party \
-		inlude/catch_amalgamated.cpp \
+	g++ -std=c++17 -I src -I include \
+		include/catch_amalgamated.cpp \
 		tests/field_test.cpp \
 		tests/ship_test.cpp \
 		src/game/field/field.cpp \

@@ -27,13 +27,13 @@ TEST_CASE("ship sinks after all cells are hit") {
 
     REQUIRE(ship.is_alive() == true);
 
-    ship.hit({0, 0});
+    REQUIRE(ship.hit({0, 0}) == EHitResult::HIT);
     REQUIRE(ship.is_sunk() == false);
 
-    ship.hit({0, 0});
+    REQUIRE(ship.hit({0, 0}) == EHitResult::ALREADY_HIT);
     REQUIRE(ship.is_sunk() == false);
 
-    ship.hit({1, 0});
+    REQUIRE(ship.hit({1, 0}) == EHitResult::SUNK);
     REQUIRE(ship.is_sunk() == true);
     REQUIRE(ship.is_alive() == false);
 }

@@ -10,7 +10,7 @@ private:
     std::vector<Coord> m_hits; // coords of hits on this ship
 
     bool coord_belongs_to_this_ship(Coord coord) const;
-    bool this_ship_coord_already_hit(Coord coord) const;
+    bool coord_already_hit(Coord coord) const;
     void generate_coords(Coord start, int size, EShipDirection direction);
 
 public:
@@ -22,7 +22,9 @@ public:
         return m_coords;
     }
 
-    void hit(Coord coord);
+    bool occupies(Coord coord) const;
+
+    EHitResult hit(Coord coord);
 
     bool is_sunk() const {
         return m_coords.size() == m_hits.size();

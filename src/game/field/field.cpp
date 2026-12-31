@@ -66,3 +66,58 @@ bool Field::can_place_ship(Ship ship) const {
 
     return true;
 }
+
+void Field::place_ship(Ship ship) {
+    if (!can_place_ship(ship)) {
+        return;
+    }
+
+    // add ship to field ships vector
+    m_ships.push_back(ship);
+
+    // set ship cells to SHIP
+    for (Coord coord : ship.get_coords()) {
+        m_cells[coord.x][coord.y] = ECellType::SHIP;
+    }
+}
+
+EHitResult Field::shoot(Coord coord) {
+
+    // if coord is out of field, return OUT_OF_FIELD
+    if (!is_coord_inside_field(coord)) {
+        return EHitResult::OUT_OF_FIELD;
+    }
+
+    // get cell type
+    ECellType cell = m_cells[coord.x][coord.y];
+
+    // if cell is already hit, return ALREADY_HIT
+    if (cell == ECellType::MISS || cell == ECellType::HIT) {
+        return EHitResult::ALREADY_HIT;
+    }
+
+    // if cell is empty, return MISS
+    if (cell == ECellType::EMPTY) {
+        m_cells[coord.x][coord.y] = ECellType::MISS;
+        return EHitResult::MISS;
+    }
+
+    // check if ship occupies coord
+    for (Ship& ship : m_ships) {
+        if (!ship.occupies(coord)) {
+            continue;
+        }
+
+        // hit ship
+        EHitResult result = ship.hit(coord);
+
+        // if ship is hit or sunk, set cell to HIT
+        if (result == EHitResult::HIT || result == EHitResult::SUNK) {
+            m_cells[coord.x][coord.y] = ECellType::HIT;
+        }
+        
+        return result;
+    }
+
+    return EHitResult::MISS;
+}   

@@ -1,6 +1,6 @@
 #pragma once
 
-enum ECellType {
+enum class ECellType {
     EMPTY,
     SHIP,
     MISS,
@@ -8,7 +8,15 @@ enum ECellType {
     OUT_OF_FIELD,
 };
 
-enum EShipDirection {
+enum class EShipDirection {
     HORIZONTAL,
     VERTICAL,
+};
+
+enum class EHitResult {
+    MISS,
+    HIT,
+    SUNK,
+    ALREADY_HIT,
+    OUT_OF_FIELD,
 };

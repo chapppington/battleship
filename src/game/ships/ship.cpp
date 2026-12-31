@@ -9,16 +9,8 @@ void Ship::generate_coords(Coord start, int size, EShipDirection direction) {
         }
     }
 }
-bool Ship::coord_belongs_to_this_ship(Coord coord) const {
-    for (Coord cell : m_coords) {
-        if (cell == coord) {
-            return true;
-        }
-    }
-    return false;
-}
 
-bool Ship::this_ship_coord_already_hit(Coord coord) const {
+bool Ship::coord_already_hit(Coord coord) const {
     for (Coord cell : m_hits) {
         if (cell == coord) {
             return true;
@@ -27,17 +19,29 @@ bool Ship::this_ship_coord_already_hit(Coord coord) const {
     return false;
 }
 
-void Ship::hit(Coord coord) {
-    // if this is not even ship coord, do nothing
-    if (!coord_belongs_to_this_ship(coord)) {
-        return;
+bool Ship::occupies(Coord coord) const {
+    for (Coord cell : m_coords) {
+        if (cell == coord) {
+            return true;
+        }
+    }
+    return false;
+}
+
+EHitResult Ship::hit(Coord coord) {
+    if (!this->occupies(coord)) {
+        return EHitResult::MISS;
     }
 
-    // if this ship coord already hit, do nothing
-    if (this_ship_coord_already_hit(coord)) {
-        return;
+    if (coord_already_hit(coord)) {
+        return EHitResult::ALREADY_HIT;
     }
 
-    // add hit to this ship
     m_hits.push_back(coord);
+
+    if (is_sunk()) {
+        return EHitResult::SUNK;
+    }
+
+    return EHitResult::HIT;
 }

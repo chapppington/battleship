@@ -28,4 +28,8 @@ public:
     }
 
     bool can_place_ship(Ship ship) const;
+    
+    void place_ship(Ship ship);
+
+    EHitResult shoot(Coord coord);
 };
