@@ -32,4 +32,6 @@ public:
     void place_ship(Ship ship);
 
     EHitResult shoot(Coord coord);
+
+    bool all_ships_sunk() const;
 };

@@ -121,3 +121,21 @@ EHitResult Field::shoot(Coord coord) {
 
     return EHitResult::MISS;
 }   
+
+bool Field::all_ships_sunk() const {
+
+    // if no ships on field, return false
+    if (m_ships.empty()) {
+        return false;
+    }
+
+    // if any ship is not sunk, return false
+    for (const Ship& ship : m_ships) {
+        if (!ship.is_sunk()) {
+            return false;
+        }
+    }
+
+    // if all ships are sunk, return true
+    return true;
+}

@@ -146,3 +146,42 @@ TEST_CASE("place_ship allows ships with one empty cell between them") {
     REQUIRE(field.get_cell({3, 4}) == ECellType::SHIP);
     REQUIRE(field.get_cell({4, 4}) == ECellType::SHIP);
 }
+
+TEST_CASE("all_ships_sunk is false on an empty field") {
+    Field field;
+
+    REQUIRE(field.all_ships_sunk() == false);
+}
+
+TEST_CASE("all_ships_sunk is false while a ship is alive") {
+    Field field;
+    field.place_ship(Ship({1, 1}, 2, EShipDirection::HORIZONTAL));
+
+    REQUIRE(field.all_ships_sunk() == false);
+
+    field.shoot({1, 1});
+
+    REQUIRE(field.all_ships_sunk() == false);
+}
+
+TEST_CASE("all_ships_sunk is false if only some ships are sunk") {
+    Field field;
+    field.place_ship(Ship({1, 1}, 1, EShipDirection::HORIZONTAL));
+    field.place_ship(Ship({4, 4}, 1, EShipDirection::HORIZONTAL));
+
+    field.shoot({1, 1});
+
+    REQUIRE(field.all_ships_sunk() == false);
+}
+
+TEST_CASE("all_ships_sunk is true when every ship is sunk") {
+    Field field;
+    field.place_ship(Ship({1, 1}, 2, EShipDirection::HORIZONTAL));
+    field.place_ship(Ship({4, 4}, 1, EShipDirection::HORIZONTAL));
+
+    field.shoot({1, 1});
+    field.shoot({2, 1});
+    field.shoot({4, 4});
+
+    REQUIRE(field.all_ships_sunk() == true);
+}
