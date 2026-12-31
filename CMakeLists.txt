@@ -12,6 +12,8 @@ find_package(Catch2 REQUIRED)
 add_library(game
     src/game/field/field.cpp
     src/game/ships/ship.cpp
+    src/game/player/player.cpp
+    src/game/match/match.cpp
 )
 target_include_directories(game PUBLIC src)
 
@@ -28,6 +30,8 @@ enable_testing()
 add_executable(tests
     tests/field_test.cpp
     tests/ship_test.cpp
+    tests/player_test.cpp
+    tests/match_test.cpp
 )
 target_link_libraries(tests PRIVATE game Catch2::Catch2WithMain)
 

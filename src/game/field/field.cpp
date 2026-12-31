@@ -81,6 +81,11 @@ void Field::place_ship(Ship ship) {
     }
 }
 
+void Field::clear() {
+    m_ships.clear();
+    empty_field();
+}
+
 EHitResult Field::shoot(Coord coord) {
 
     // if coord is out of field, return OUT_OF_FIELD

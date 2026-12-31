@@ -20,3 +20,9 @@ enum class EHitResult {
     ALREADY_HIT,
     OUT_OF_FIELD,
 };
+
+enum class EMatchState {
+    PLACING_SHIPS,
+    RUNNING,
+    FINISHED,
+};
