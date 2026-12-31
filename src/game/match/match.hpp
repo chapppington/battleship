@@ -13,6 +13,7 @@ class Match {
 
 public:
     void start();
+    void finish();
 
     void place_ship(int player, Ship ship);
     void clear_ships(int player);

@@ -6,6 +6,10 @@ void Match::start() {
     m_current_player_turn = 1;
 }
 
+void Match::finish() {
+    m_state = EMatchState::FINISHED;
+}
+
 Player& Match::get_player(int player) {
     if (player == 1) {
         return m_player1;
@@ -72,7 +76,7 @@ EHitResult Match::shoot(int player, Coord coord) {
     EHitResult result = get_player(opponent).shoot(coord);
 
     if (get_player(opponent).get_field().all_ships_sunk()) {
-        m_state = EMatchState::FINISHED;
+        finish();
         return result;
     }
 
