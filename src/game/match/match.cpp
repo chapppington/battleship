@@ -3,6 +3,7 @@
 
 void Match::start() {
     m_state = EMatchState::PLACING_SHIPS;
+    m_current_player_turn = 1;
 }
 
 Player& Match::get_player(int player) {

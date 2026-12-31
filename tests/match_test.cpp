@@ -8,6 +8,7 @@ TEST_CASE("match starts in placing ships") {
     match.start();
 
     REQUIRE(match.get_state() == EMatchState::PLACING_SHIPS);
+    REQUIRE(match.get_current_player_turn() == 1);
 }
 
 TEST_CASE("player can place a ship on own field") {
@@ -72,6 +73,7 @@ TEST_CASE("full fleets do not start the match until both players are ready") {
     match.set_ready(2);
 
     REQUIRE(match.get_state() == EMatchState::RUNNING);
+    REQUIRE(match.get_current_player_turn() == 1);
 }
 
 TEST_CASE("player can reshuffle ships before ready") {

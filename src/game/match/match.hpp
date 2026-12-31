@@ -9,6 +9,8 @@ class Match {
     Player m_player1;
     Player m_player2;
 
+    int m_current_player_turn = 1;
+
 public:
     void start();
 
@@ -20,4 +22,6 @@ public:
 
     Player& get_player(int player);
     const Player& get_player(int player) const;
+
+    int get_current_player_turn() const { return m_current_player_turn; }
 };
