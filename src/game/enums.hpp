@@ -5,5 +5,10 @@ enum ECellType {
     SHIP,
     MISS,
     HIT,
-    INVALID,
+    OUT_OF_FIELD,
+};
+
+enum EShipDirection {
+    HORIZONTAL,
+    VERTICAL,
 };

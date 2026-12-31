@@ -26,4 +26,6 @@ public:
     bool is_coord_inside_field(Coord coord) const {
         return coord.x >= 0 && coord.x < FIELD_SIZE && coord.y >= 0 && coord.y < FIELD_SIZE;
     }
+
+    bool can_place_ship(Ship ship) const;
 };

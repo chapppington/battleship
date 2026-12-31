@@ -2,6 +2,7 @@
 
 #include <vector>
 #include "../coord.hpp"
+#include "../enums.hpp"
 
 class Ship {
 private:
@@ -10,9 +11,12 @@ private:
 
     bool coord_belongs_to_this_ship(Coord coord) const;
     bool this_ship_coord_already_hit(Coord coord) const;
+    void generate_coords(Coord start, int size, EShipDirection direction);
 
 public:
-    Ship(std::vector<Coord> coords) : m_coords(coords) {}
+    Ship(Coord start, int size, EShipDirection direction) {
+        generate_coords(start, size, direction);
+    }
 
     const std::vector<Coord>& get_coords() const {
         return m_coords;

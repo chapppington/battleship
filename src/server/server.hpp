@@ -13,7 +13,7 @@
 
 class Server {
     int m_server_fd{-1};
-    int m_port{6379};
+    int m_port{5555};
 
     std::vector<int> m_client_fds;
 
