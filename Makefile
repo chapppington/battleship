@@ -1,6 +1,6 @@
 BUILD := build
 
-.PHONY: all build run test clean
+.PHONY: all build run client test clean
 
 all: build
 
@@ -15,6 +15,9 @@ build: $(BUILD)/CMakeCache.txt
 
 run: build
 	./$(BUILD)/bin/server
+
+client: build
+	./$(BUILD)/bin/client
 
 test: build
 	ctest --test-dir $(BUILD) --output-on-failure
