@@ -28,8 +28,13 @@ target_compile_definitions(server PRIVATE ASIO_STANDALONE)
 add_executable(client
     src/client/main.cpp
     src/client/client.cpp
-    src/client/field_view.cpp
-    src/client/terminal.cpp
+    src/client/placement/cursor.cpp
+    src/client/placement/fleet.cpp
+    src/client/placement/engine.cpp
+    src/client/views/game/game_view.cpp
+    src/client/views/placement/placement_view.cpp
+    src/client/views/field/field_view.cpp
+    src/client/terminal/terminal.cpp
 )
 target_include_directories(client PRIVATE src src/client)
 target_link_libraries(client PRIVATE game)
@@ -42,7 +47,12 @@ add_executable(tests
     tests/player_test.cpp
     tests/match_test.cpp
     tests/field_view_test.cpp
-    src/client/field_view.cpp
+    src/client/views/field/field_view.cpp
+    src/client/placement/cursor.cpp
+    src/client/placement/fleet.cpp
+    src/client/placement/engine.cpp
+    src/client/views/placement/placement_view.cpp
+    src/client/views/game/game_view.cpp
 )
 target_include_directories(tests PRIVATE src/client)
 target_link_libraries(tests PRIVATE game Catch2::Catch2WithMain)

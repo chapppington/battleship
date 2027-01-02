@@ -23,7 +23,7 @@ Terminal::Terminal() {
 
 Terminal::~Terminal() {
   if (m_screen) {
-    std::cout << "\033[?25h\033[?1049l" << std::flush;
+    std::cout << "\033[0m\033[?25h\033[?1049l" << std::flush;
   }
 
   if (m_raw) {

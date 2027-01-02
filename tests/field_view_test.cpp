@@ -2,117 +2,32 @@
 
 #include <string>
 
-#include "client/field_view.hpp"
+#include "client/placement/engine.hpp"
+#include "client/terminal/terminal.hpp"
+#include "client/views/field/field_view.hpp"
+#include "client/views/game/game_view.hpp"
 #include "game/field/field.hpp"
 #include "game/ships/ship.hpp"
 
-namespace {
-
-std::string empty_row() { return " □  □  □  □  □  □  □  □  □  □ "; }
-
-std::string expected_field(const std::string rows[Field::FIELD_SIZE]) {
-  std::string text = "   0  1  2  3  4  5  6  7  8  9 \n";
-
-  for (int i = 0; i < Field::FIELD_SIZE; i++) {
-    text += static_cast<char>('A' + i);
-    text += " ";
-    text += rows[i];
-    text += "\n";
+std::string without_color(const std::string &text) {
+  std::string plain;
+  for (size_t i = 0; i < text.size(); i++) {
+    if (text[i] == '\033') {
+      while (i < text.size() && text[i] != 'm') {
+        i++;
+      }
+      continue;
+    }
+    plain += text[i];
   }
-
-  return text;
+  return plain;
 }
 
-} // namespace
-
-TEST_CASE("render draws an empty field with letters and numbers") {
-  Field field;
-  FieldView view;
-  std::string rows[Field::FIELD_SIZE];
-
-  for (int i = 0; i < Field::FIELD_SIZE; i++) {
-    rows[i] = empty_row();
-  }
-
-  REQUIRE(view.render(field) == expected_field(rows));
-}
-
-TEST_CASE("render draws a ship on the field") {
-  Field field;
-  FieldView view;
-  field.place_ship(Ship({0, 0}, 3, EShipDirection::HORIZONTAL));
-
-  std::string rows[Field::FIELD_SIZE];
-  for (int i = 0; i < Field::FIELD_SIZE; i++) {
-    rows[i] = empty_row();
-  }
-
-  rows[0] = " ■  □  □  □  □  □  □  □  □  □ ";
-  rows[1] = " ■  □  □  □  □  □  □  □  □  □ ";
-  rows[2] = " ■  □  □  □  □  □  □  □  □  □ ";
-
-  REQUIRE(view.render(field) == expected_field(rows));
-}
-
-TEST_CASE("render draws a miss") {
-  Field field;
-  FieldView view;
-  field.shoot({1, 2});
-
-  std::string rows[Field::FIELD_SIZE];
-  for (int i = 0; i < Field::FIELD_SIZE; i++) {
-    rows[i] = empty_row();
-  }
-
-  rows[1] = " □  □  ×  □  □  □  □  □  □  □ ";
-
-  REQUIRE(view.render(field) == expected_field(rows));
-}
-
-TEST_CASE("render draws a hit") {
-  Field field;
-  FieldView view;
-  field.place_ship(Ship({0, 0}, 3, EShipDirection::HORIZONTAL));
-  field.shoot({1, 0});
-
-  std::string rows[Field::FIELD_SIZE];
-  for (int i = 0; i < Field::FIELD_SIZE; i++) {
-    rows[i] = empty_row();
-  }
-
-  rows[0] = " ■  □  □  □  □  □  □  □  □  □ ";
-  rows[1] = " ●  □  □  □  □  □  □  □  □  □ ";
-  rows[2] = " ■  □  □  □  □  □  □  □  □  □ ";
-
-  REQUIRE(view.render(field) == expected_field(rows));
-}
-
-TEST_CASE("render highlights the cursor cell") {
+TEST_CASE("field view draws letters on top and dots for empty cells") {
   Field field;
   FieldView view;
 
-  std::string rendered = view.render(field, {0, 0});
-
-  REQUIRE(rendered.find("A [□] □  □  □  □  □  □  □  □  □ ") !=
-          std::string::npos);
-}
-
-TEST_CASE("render highlights a ship under the cursor") {
-  Field field;
-  FieldView view;
-  field.place_ship(Ship({0, 0}, 3, EShipDirection::HORIZONTAL));
-
-  std::string rendered = view.render(field, {1, 0});
-
-  REQUIRE(rendered.find("B [■] □  □  □  □  □  □  □  □  □ ") !=
-          std::string::npos);
-}
-
-TEST_CASE("placement render draws letters on top and dots for empty cells") {
-  Field field;
-  FieldView view;
-
-  std::string rendered = view.render_placement(field, {}, true);
+  std::string rendered = without_color(view.render(field));
 
   REQUIRE(rendered.find("    A  B  C  D  E  F  G  H  I  J") !=
           std::string::npos);
@@ -122,38 +37,66 @@ TEST_CASE("placement render draws letters on top and dots for empty cells") {
           std::string::npos);
 }
 
-TEST_CASE("placement render draws a placed ship") {
+TEST_CASE("field view draws a ship") {
   Field field;
   FieldView view;
   field.place_ship(Ship({0, 0}, 3, EShipDirection::HORIZONTAL));
 
-  std::string rendered = view.render_placement(field, {}, true);
+  std::string rendered = without_color(view.render(field));
 
   REQUIRE(rendered.find(" 1   #  #  #  .  .  .  .  .  .  .") !=
           std::string::npos);
 }
 
-TEST_CASE("placement render draws a valid ship preview") {
+TEST_CASE("field view draws a miss") {
   Field field;
   FieldView view;
-  Ship ship({3, 4}, 3, EShipDirection::HORIZONTAL);
+  field.shoot({2, 1});
 
-  std::string rendered = view.render_placement(field, ship.get_coords(), true);
+  std::string rendered = without_color(view.render(field));
 
-  REQUIRE(rendered.find(" 5   .  .  . [+][+][+] .  .  .  .") !=
+  REQUIRE(rendered.find(" 2   .  .  ×  .  .  .  .  .  .  .") !=
           std::string::npos);
 }
 
-TEST_CASE("placement render draws an invalid ship preview") {
+TEST_CASE("field view draws a hit") {
   Field field;
   FieldView view;
   field.place_ship(Ship({0, 0}, 3, EShipDirection::HORIZONTAL));
-  Ship ship({1, 0}, 2, EShipDirection::VERTICAL);
+  field.shoot({1, 0});
 
-  std::string rendered = view.render_placement(field, ship.get_coords(), false);
+  std::string rendered = without_color(view.render(field));
 
-  REQUIRE(rendered.find(" 1   # [x] #  .  .  .  .  .  .  .") !=
+  REQUIRE(rendered.find(" 1   #  ●  #  .  .  .  .  .  .  .") !=
           std::string::npos);
-  REQUIRE(rendered.find(" 2   . [x] .  .  .  .  .  .  .  .") !=
+}
+
+TEST_CASE("placement screen shows title remaining ships and current size") {
+  PlacementEngine placement;
+  GameView view;
+
+  std::string colored = view.render_placement(placement);
+  std::string rendered = without_color(colored);
+
+  REQUIRE(colored.find("\033[") != std::string::npos);
+  REQUIRE(rendered.find("РАССТАНОВКА") != std::string::npos);
+  REQUIRE(rendered.find("корабль: 4 клетки") != std::string::npos);
+  REQUIRE(rendered.find("осталось: 4 3 3 2 2 2 1 1 1 1") != std::string::npos);
+  REQUIRE(rendered.find(" 1  [+][+][+][+] .  .  .  .  .  .") !=
           std::string::npos);
+}
+
+TEST_CASE("placement screen keeps the ship inside the field") {
+  PlacementEngine placement;
+  GameView view;
+
+  for (int i = 0; i < 9; i++) {
+    placement.handle_key(Key::RIGHT);
+  }
+
+  std::string rendered = without_color(view.render_placement(placement));
+
+  REQUIRE(rendered.find(" 1   .  .  .  .  .  . [+][+][+][+]") !=
+          std::string::npos);
+  REQUIRE(placement.can_place_current() == true);
 }
