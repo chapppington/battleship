@@ -29,6 +29,7 @@ add_executable(client
     src/client/main.cpp
     src/client/client.cpp
     src/client/field_view.cpp
+    src/client/terminal.cpp
 )
 target_include_directories(client PRIVATE src src/client)
 target_link_libraries(client PRIVATE game)

@@ -1,6 +1,5 @@
 #include "field_view.hpp"
 
-#include <iostream>
 #include <string>
 
 #include "../game/coord.hpp"
@@ -23,22 +22,34 @@ std::string FieldView::cell_symbol(ECellType cell_type) const {
     return " ";
 }
 
-std::string FieldView::render(const Field& field) const {
+std::string FieldView::render_field(const Field& field, Coord cursor, bool show_cursor) const {
     std::string text = "  ";
 
     for (int i = 0; i < Field::FIELD_SIZE; i++) {
+        text += " ";
         text += std::to_string(i);
         text += " ";
     }
     text += "\n";
 
     for (int i = 0; i < Field::FIELD_SIZE; i++) {
-        text += static_cast<char>('A' + i);
+        char letter = 'A' + i;
+        text += letter;
         text += " ";
 
         for (int j = 0; j < Field::FIELD_SIZE; j++) {
-            text += cell_symbol(field.get_cell(Coord(i, j)));
-            text += " ";
+            Coord coord{i, j};
+            std::string symbol = cell_symbol(field.get_cell(coord));
+
+            if (show_cursor && coord == cursor) {
+                text += "[";
+                text += symbol;
+                text += "]";
+            } else {
+                text += " ";
+                text += symbol;
+                text += " ";
+            }
         }
 
         text += "\n";
@@ -47,6 +58,10 @@ std::string FieldView::render(const Field& field) const {
     return text;
 }
 
-void FieldView::draw(const Field& field) const {
-    std::cout << render(field);
+std::string FieldView::render(const Field& field) const {
+    return render_field(field, Coord{-1, -1}, false);
+}
+
+std::string FieldView::render(const Field& field, Coord cursor) const {
+    return render_field(field, cursor, true);
 }
