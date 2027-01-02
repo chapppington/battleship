@@ -18,7 +18,7 @@ add_library(game
 target_include_directories(game PUBLIC src)
 
 add_executable(server
-    src/main.cpp
+    src/server/main.cpp
     src/server/server.cpp
 )
 target_include_directories(server PRIVATE src)
