@@ -40,7 +40,10 @@ add_executable(tests
     tests/ship_test.cpp
     tests/player_test.cpp
     tests/match_test.cpp
+    tests/field_view_test.cpp
+    src/client/field_view.cpp
 )
+target_include_directories(tests PRIVATE src/client)
 target_link_libraries(tests PRIVATE game Catch2::Catch2WithMain)
 
 include(Catch)
