@@ -5,11 +5,13 @@
 #include <vector>
 
 class Field {
+public:
     static constexpr int FIELD_SIZE = 10;
+
+private:
     ECellType m_cells[FIELD_SIZE][FIELD_SIZE];
     std::vector<Ship> m_ships;
 
-private:
     void empty_field();
 
 public:

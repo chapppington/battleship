@@ -8,7 +8,6 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 find_package(asio REQUIRED)
 find_package(Catch2 REQUIRED)
-find_package(raylib REQUIRED)
 
 add_library(game
     src/game/field/field.cpp
@@ -28,8 +27,11 @@ target_compile_definitions(server PRIVATE ASIO_STANDALONE)
 
 add_executable(client
     src/client/main.cpp
+    src/client/client.cpp
+    src/client/field_view.cpp
 )
-target_link_libraries(client PRIVATE raylib)
+target_include_directories(client PRIVATE src src/client)
+target_link_libraries(client PRIVATE game)
 
 enable_testing()
 
